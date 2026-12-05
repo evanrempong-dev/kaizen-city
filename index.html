@@ -283,8 +283,8 @@ footer a{font-weight:700;color:var(--teal);text-decoration:none;padding:8px 4px}
 .winner-banner{display:none;background:var(--amber);color:var(--amber-ink);font-weight:800;border-radius:16px;padding:14px 18px;margin-bottom:18px;font-size:1rem}
 .winner-banner.show{display:block;animation:pop .4s ease}
 @keyframes pop{0%{transform:scale(.96);opacity:0}100%{transform:scale(1);opacity:1}}
-.lot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.lot{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;position:relative}
+.lot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lot{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;position:relative;min-width:0}
 .lot.leading{border-color:var(--amber);box-shadow:0 0 0 2px rgba(240,165,28,.45)}
 .lot.ended{opacity:.75}
 .lot-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -302,18 +302,19 @@ footer a{font-weight:700;color:var(--teal);text-decoration:none;padding:8px 4px}
 .lot-leader{font-size:.9rem;color:#c8e4d8}
 .lot-leader b{color:#ffd27a}
 .bid-row{display:flex;gap:8px}
-.bid-row input{flex:1;min-width:0;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.25);border-radius:12px;color:#fff;font:inherit;font-weight:700;padding:11px 13px;font-variant-numeric:tabular-nums}
+.bid-row input{flex:1 1 0;width:0;min-width:0;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.25);border-radius:12px;color:#fff;font:inherit;font-size:16px;font-weight:700;padding:11px 13px;font-variant-numeric:tabular-nums}
 .bid-row input:focus{outline:2px solid var(--amber);outline-offset:1px}
-.bid-btn{background:var(--amber);color:var(--amber-ink);border:0;border-radius:12px;font-weight:800;padding:11px 20px}
+.bid-btn{background:var(--amber);color:var(--amber-ink);border:0;border-radius:12px;font-weight:800;padding:11px 20px;flex:none;touch-action:manipulation}
 .bid-btn:disabled{opacity:.45;cursor:not-allowed}
 .bid-quick{display:flex;gap:6px;flex-wrap:wrap}
 .bid-quick button{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);color:#d7ece1;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;min-height:32px}
 .bid-history{list-style:none;margin:0;padding:10px 0 0;border-top:1px solid rgba(255,255,255,.12);font-size:.82rem;color:#a9c6bc;display:flex;flex-direction:column;gap:4px;min-height:64px}
 .bid-history li{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}
 .bid-history li.me{color:#ffd27a;font-weight:700}
-@media(max-width:960px){.lot-grid{grid-template-columns:1fr}.auction-head .saldo{margin-left:0;text-align:left}}
+@media(max-width:960px){.lot-grid{grid-template-columns:minmax(0,1fr)}.auction-head .saldo{margin-left:0;text-align:left}}
+@media(max-width:560px){.auction{padding:20px 16px}.lot{padding:16px}.bid-btn{padding:11px 16px}}
 /* arena + panel */
-.game-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:16px;align-items:start}
+.game-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
 .arena-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:var(--shadow)}
 .arena{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:#0a3033}
 .scene{position:absolute;inset:0;display:none}
@@ -355,8 +356,8 @@ footer a{font-weight:700;color:var(--teal);text-decoration:none;padding:8px 4px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow)}
 .panel h3{font-size:1.25rem;margin-bottom:6px}
 .panel .sub{color:var(--muted);font-size:.92rem;margin-bottom:16px}
-.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.act-btn{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:16px;padding:14px;text-align:left;font-weight:800;font-size:1rem;display:flex;flex-direction:column;gap:3px}
+.act-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.act-btn{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:16px;padding:14px;text-align:left;font-weight:800;font-size:1rem;display:flex;flex-direction:column;gap:3px;min-width:0;touch-action:manipulation}
 .act-btn small{font-weight:600;color:var(--muted);font-size:.8rem}
 .act-btn:hover:not(:disabled){border-color:var(--teal)}
 .act-btn:disabled{opacity:.45;cursor:not-allowed}
@@ -1226,6 +1227,12 @@ document.querySelectorAll('.reveal').forEach(function(el){
     showScene(action);
     var arena = $('arena');
     arena.classList.add('playing');
+    /* di HP arena ada di atas panel tombol — gulir ke arena bila belum terlihat
+       supaya animasi aktivitasnya benar-benar kelihatan */
+    var rect = arena.getBoundingClientRect();
+    if(rect.bottom < 80 || rect.top > window.innerHeight - 80){
+      arena.scrollIntoView({behavior:'smooth', block:'center'});
+    }
     var colors = {mine:['#ffd27a','#37b48d','#c8ddd3'], farm:['#7fd4f0','#57a773'], harvest:['#f0a51c','#e85d3d','#57a773'], fish:['#bfeaff','#7fd4f0'], sail:['#bfeaff','#fff']}[action];
     spawnParticles(colors, 10);
     updateUI();
@@ -1268,6 +1275,7 @@ document.querySelectorAll('.reveal').forEach(function(el){
         msg += ' · HP −' + dmg + ' saat bekerja';
       }
       arenaResult(msg);
+      showToast(msg);
       addLog('<b>' + esc(msg.split(' (+')[0]) + '</b>' + (msg.indexOf('HP −') > -1 ? ' · HP berkurang saat bekerja.' : ''));
       updateUI();
     }, 2600);
@@ -1333,6 +1341,10 @@ document.querySelectorAll('.reveal').forEach(function(el){
     document.querySelectorAll('[data-bid-input]').forEach(function(inp){
       typed[inp.getAttribute('data-bid-input')] = inp.value;
     });
+    /* ingat input yang sedang diedit supaya render ulang (tawaran NPC)
+       tidak membuang fokus & menutup keyboard di HP */
+    var active = document.activeElement;
+    var focusId = (active && active.getAttribute && active.getAttribute('data-bid-input')) || null;
     $('lotGrid').innerHTML = lots.map(function(lot){
       var left = Math.max(0, Math.ceil((lot.endsAt - Date.now())/1000));
       var mm = Math.floor(left/60), ss = ('0' + (left%60)).slice(-2);
@@ -1351,11 +1363,18 @@ document.querySelectorAll('.reveal').forEach(function(el){
             ? 'Pemenang: <b>' + esc(lot.winner || '—') + '</b>'
             : lot.leader ? 'Memimpin: <b>' + esc(lot.leader) + '</b>' + (lot.leader==='Kamu' ? ' — saldo tawaranmu ditahan' : '')
             : 'Belum ada penawar — jadilah yang pertama') + '</p>'
-        + '<div class="bid-row"><input type="number" inputmode="numeric" min="' + minBid + '" step="25" value="' + Math.max(minBid, parseInt(typed[lot.id],10)||0) + '" data-bid-input="' + lot.id + '" aria-label="Jumlah tawaran untuk ' + esc(lot.name) + '"' + (lot.ended || lot.leader==='Kamu' ? ' disabled' : '') + '>'
+        + '<div class="bid-row"><input type="number" inputmode="numeric" size="6" min="' + minBid + '" step="25" value="' + Math.max(minBid, parseInt(typed[lot.id],10)||0) + '" data-bid-input="' + lot.id + '" aria-label="Jumlah tawaran untuk ' + esc(lot.name) + '"' + (lot.ended || lot.leader==='Kamu' ? ' disabled' : '') + '>'
         + '<button type="button" class="bid-btn" data-bid="' + lot.id + '"' + (lot.ended || lot.leader==='Kamu' ? ' disabled' : '') + '>' + (lot.leader==='Kamu' ? 'Memimpin' : 'Tawar') + '</button></div>'
         + '<div class="bid-quick"><button type="button" data-quick="' + lot.id + ':50">+50</button><button type="button" data-quick="' + lot.id + ':100">+100</button><button type="button" data-quick="' + lot.id + ':250">+250</button></div>'
         + '<ul class="bid-history">' + hist + '</ul></article>';
     }).join('');
+    if(focusId){
+      var again = document.querySelector('[data-bid-input="' + focusId + '"]');
+      if(again && !again.disabled){
+        again.focus();
+        try{ again.setSelectionRange(again.value.length, again.value.length); }catch(e){}
+      }
+    }
   }
   function slamGavel(){
     var g = $('gavelIcon');
@@ -1438,9 +1457,12 @@ document.querySelectorAll('.reveal').forEach(function(el){
         t.textContent = Math.floor(left/60) + ':' + ('0' + (left%60)).slice(-2);
         t.classList.toggle('urgent', left <= 10);
       }
-      /* NPC menawar balik secara acak */
+      /* NPC menawar balik secara acak — tapi jangan ganggu saat pemain
+         sedang mengetik jumlah tawaran (render ulang membuang fokus) */
+      var typing = document.activeElement && document.activeElement.getAttribute &&
+        document.activeElement.getAttribute('data-bid-input');
       var leftMs = lot.endsAt - now;
-      if(leftMs > 4000 && lot.current < lot.cap && Math.random() < 0.05){
+      if(!typing && leftMs > 4000 && lot.current < lot.cap && Math.random() < 0.05){
         var inc = Math.max(25, Math.round(lot.current * rand(.04,.12) / 5) * 5);
         var amount = Math.min(lot.cap, lot.current + inc);
         if(amount > lot.current){
