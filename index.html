@@ -255,6 +255,131 @@ footer a{font-weight:700;color:var(--teal);text-decoration:none;padding:8px 4px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--teal-deep);color:#eaf7f1;border:1px solid rgba(255,255,255,.2);padding:12px 20px;border-radius:999px;font-weight:700;font-size:.92rem;box-shadow:var(--shadow);transition:transform .25s;z-index:99;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{transform:translate(-50%,0)}
 .reveal{opacity:1;transform:none}
+
+/* ---------- main di web (demo) ---------- */
+.hero-play-row{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 10px}
+.hero-play{background:var(--amber);color:var(--amber-ink);font-weight:800;padding:15px 24px;border-radius:16px;text-decoration:none;font-size:1.02rem;box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.hero-auction{background:#fff;color:#07363a;font-weight:800;padding:15px 24px;border-radius:16px;text-decoration:none;font-size:1.02rem;border:2px solid var(--amber)}
+.hero-play:hover,.hero-auction:hover{transform:translateY(-2px)}
+.hero-play-note{color:#c8e4d8;font-size:.92rem;max-width:34rem}
+.play-sec{background:var(--bg2);border-bottom:1px solid var(--line)}
+.demo-tag{display:inline-flex;align-items:center;gap:8px;background:#fdeeda;color:#9a5b00;font-weight:800;font-size:.8rem;padding:6px 13px;border-radius:999px;border:1px solid #f0c98a}
+@media (prefers-color-scheme:dark){.demo-tag{background:#3d2c08;color:#ffd27a;border-color:#6b4d12}}
+/* lelang */
+.auction{background:var(--teal-deep);color:var(--teal-ink);border-radius:26px;padding:clamp(22px,4vw,36px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.auction::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:repeating-linear-gradient(90deg,var(--amber) 0 26px,#c2482a 26px 52px)}
+.auction-head{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
+.gavel-wrap{flex:none;width:74px;height:74px;border-radius:20px;background:rgba(240,165,28,.16);border:1px solid rgba(240,165,28,.5);display:grid;place-items:center}
+.gavel{transform-origin:78% 82%}
+.gavel.slam{animation:slam .55s ease}
+@keyframes slam{0%{transform:rotate(0)}35%{transform:rotate(-38deg)}55%{transform:rotate(14deg)}75%{transform:rotate(-8deg)}100%{transform:rotate(0)}}
+.auction-head h3{font-size:clamp(1.5rem,3vw,2rem);font-weight:800}
+.auction-head p{color:#c8e4d8;font-size:.95rem;max-width:44rem;margin-top:6px}
+.auction-head .saldo{margin-left:auto;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 18px;text-align:right}
+.auction-head .saldo small{display:block;color:#a9c6bc;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.auction-head .saldo b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.45rem;color:#ffd27a;font-variant-numeric:tabular-nums}
+.auction-note{font-size:.88rem;color:#a9c6bc;margin:10px 0 20px}
+.auction-note b{color:#ffd27a}
+.winner-banner{display:none;background:var(--amber);color:var(--amber-ink);font-weight:800;border-radius:16px;padding:14px 18px;margin-bottom:18px;font-size:1rem}
+.winner-banner.show{display:block;animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(.96);opacity:0}100%{transform:scale(1);opacity:1}}
+.lot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lot{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;position:relative}
+.lot.leading{border-color:var(--amber);box-shadow:0 0 0 2px rgba(240,165,28,.45)}
+.lot.ended{opacity:.75}
+.lot-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rarity{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.12);color:#d7ece1}
+.rarity.langka{background:#dff1fb;color:#0b5a86}.rarity.epik{background:#e7e2fb;color:#4b359e}.rarity.legendaris{background:var(--amber);color:var(--amber-ink)}
+.lot-timer{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:1rem;color:#a7e8c8;font-variant-numeric:tabular-nums}
+.lot-timer.urgent{color:#ff9d85;animation:pulse 1s infinite}
+.lot h4{font-family:"Bricolage Grotesque",sans-serif;font-size:1.22rem;margin:0;line-height:1.15}
+.lot .desc{color:#b9d8cb;font-size:.9rem;flex:1}
+.lot-art{height:86px;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 50% 65%,rgba(240,165,28,.35),rgba(255,255,255,.05) 70%)}
+.lot-price small{display:block;color:#a9c6bc;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.lot-price b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.65rem;color:#fff;font-variant-numeric:tabular-nums;display:inline-block}
+.lot-price b.flash{animation:flash .6s ease}
+@keyframes flash{0%{color:#ffd27a;transform:scale(1.14)}100%{color:#fff;transform:scale(1)}}
+.lot-leader{font-size:.9rem;color:#c8e4d8}
+.lot-leader b{color:#ffd27a}
+.bid-row{display:flex;gap:8px}
+.bid-row input{flex:1;min-width:0;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.25);border-radius:12px;color:#fff;font:inherit;font-weight:700;padding:11px 13px;font-variant-numeric:tabular-nums}
+.bid-row input:focus{outline:2px solid var(--amber);outline-offset:1px}
+.bid-btn{background:var(--amber);color:var(--amber-ink);border:0;border-radius:12px;font-weight:800;padding:11px 20px}
+.bid-btn:disabled{opacity:.45;cursor:not-allowed}
+.bid-quick{display:flex;gap:6px;flex-wrap:wrap}
+.bid-quick button{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);color:#d7ece1;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;min-height:32px}
+.bid-history{list-style:none;margin:0;padding:10px 0 0;border-top:1px solid rgba(255,255,255,.12);font-size:.82rem;color:#a9c6bc;display:flex;flex-direction:column;gap:4px;min-height:64px}
+.bid-history li{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}
+.bid-history li.me{color:#ffd27a;font-weight:700}
+@media(max-width:960px){.lot-grid{grid-template-columns:1fr}.auction-head .saldo{margin-left:0;text-align:left}}
+/* arena + panel */
+.game-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:16px;align-items:start}
+.arena-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:var(--shadow)}
+.arena{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:#0a3033}
+.scene{position:absolute;inset:0;display:none}
+.scene.active{display:block}
+.scene svg{width:100%;height:100%;display:block}
+.arena-label{position:absolute;top:12px;left:12px;background:rgba(4,39,43,.85);color:#eaf7f1;font-weight:800;font-size:.85rem;padding:8px 14px;border-radius:999px;z-index:3}
+.arena-result{position:absolute;left:50%;bottom:14px;transform:translate(-50%,16px);background:var(--amber);color:var(--amber-ink);font-weight:800;padding:10px 18px;border-radius:999px;opacity:0;transition:.3s;z-index:3;max-width:92%;text-align:center;font-size:.95rem;pointer-events:none}
+.arena-result.show{opacity:1;transform:translate(-50%,0)}
+.particle{position:absolute;width:9px;height:9px;border-radius:3px;z-index:2;pointer-events:none;animation:fly .9s ease-out forwards}
+@keyframes fly{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(220deg);opacity:0}}
+/* animasi karakter */
+.arm-swing{transform-origin:0 0}
+.playing .arm-swing{animation:swing .62s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-34deg)}45%{transform:rotate(26deg)}60%{transform:rotate(18deg)}}
+.playing .bob-body{animation:bob .62s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}45%{transform:translateY(4px)}}
+.playing .rock-shake{animation:shake .62s ease-in-out infinite}
+@keyframes shake{0%,40%{transform:translateX(0)}50%{transform:translateX(2.5px)}58%{transform:translateX(-2px)}66%{transform:translateX(0)}}
+.playing .water-drops{animation:drops .8s linear infinite}
+@keyframes drops{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+.playing .bobber{animation:bobber .9s ease-in-out infinite}
+@keyframes bobber{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.fish-jump{opacity:0}
+.playing .fish-jump{animation:jump 2.6s ease-in-out infinite}
+@keyframes jump{0%,55%{opacity:0;transform:translate(0,10px) rotate(-20deg)}70%{opacity:1;transform:translate(-14px,-34px) rotate(15deg)}88%,100%{opacity:0;transform:translate(-30px,8px) rotate(50deg)}}
+.playing .boat-move{animation:boat 2.6s ease-in-out infinite}
+@keyframes boat{0%,100%{transform:translate(0,0) rotate(-1.6deg)}50%{transform:translate(16px,-5px) rotate(1.6deg)}}
+.wave{animation:wave 3s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(-10px)}}
+.plant{transform-origin:bottom center;transition:transform .6s ease}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.hud-item{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.hud-item small{display:block;color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.hud-item b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.18rem;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .45s ease}
+.bar .fill-stamina{background:var(--mint)}.bar .fill-hp{background:var(--coral)}.bar .fill-exp{background:var(--amber)}
+@media(max-width:560px){.hud{grid-template-columns:1fr 1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow)}
+.panel h3{font-size:1.25rem;margin-bottom:6px}
+.panel .sub{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.act-btn{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:16px;padding:14px;text-align:left;font-weight:800;font-size:1rem;display:flex;flex-direction:column;gap:3px}
+.act-btn small{font-weight:600;color:var(--muted);font-size:.8rem}
+.act-btn:hover:not(:disabled){border-color:var(--teal)}
+.act-btn:disabled{opacity:.45;cursor:not-allowed}
+.act-btn.primary{background:var(--teal-deep);color:var(--teal-ink);border-color:transparent}
+.act-btn.primary small{color:#a9c6bc}
+.shop-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.shop-btn{border:0;border-radius:14px;padding:13px 12px;font-weight:800;font-size:.92rem;background:var(--chip);color:var(--teal)}
+.shop-btn:disabled{opacity:.45;cursor:not-allowed}
+.shop-btn.sell{background:var(--amber);color:var(--amber-ink)}
+.tas{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.tas h4{margin:0 0 10px;font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem}
+.tas-items{display:flex;flex-wrap:wrap;gap:7px}
+.tas-chip{background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:700}
+.tas-chip b{color:var(--teal)}
+.tas-chip.artefak{background:#fdeeda;color:#7a4a00;border:1px solid #f0c98a}
+.tas-empty{color:var(--muted);font-size:.92rem}
+.log{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.log h4{margin:0 0 10px;font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem}
+.log ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:.9rem;color:var(--muted)}
+.log li{background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:9px 12px}
+.log li b{color:var(--ink)}
+@media(max-width:960px){.game-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.act-grid,.shop-row{grid-template-columns:1fr}.arena{aspect-ratio:4/3}}
 </style>
 </head>
 <body>
@@ -262,6 +387,8 @@ footer a{font-weight:700;color:var(--teal);text-decoration:none;padding:8px 4px}
 <nav aria-label="Navigasi utama">
   <div class="wrap">
     <a class="brand" href="#atas"><span class="dot" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 21V9l5-4v16M9 21V5l6 3v13M15 21v-9l5 3v6M2 21h20"/></svg></span>Kaizen City</a>
+    <a class="link" href="#main">Main di Web</a>
+    <a class="link" href="#lelang">Balai Lelang</a>
     <a class="link" href="#komunitas">Chat Room</a>
     <a class="link" href="#fitur">Fitur Baru</a>
     <a class="link" href="#fasilitas">Fasilitas Kota</a>
@@ -278,6 +405,11 @@ footer a{font-weight:700;color:var(--teal);text-decoration:none;padding:8px 4px}
         <span class="badge"><span class="pulse" aria-hidden="true"></span>Update Besar — Menuju Rilis Resmi</span>
         <h1>Bangun kotamu,<br>langsung dari <span class="accent">WhatsApp.</span></h1>
         <p class="tag"><strong>Kaizen City</strong> adalah game simulasi ekonomi dan kehidupan lewat WhatsApp. Bertani, beli rumah, berternak, menambang, memancing, dan berlayar — bangun fasilitas kota bersama warga, lalu bersaing menjadi warga terkaya.</p>
+        <div class="hero-play-row">
+          <a class="hero-play" href="#main">▶ Main di Web Sekarang</a>
+          <a class="hero-auction" href="#lelang">Coba Balai Lelang</a>
+        </div>
+        <p class="hero-play-note">Mode demo langsung di halaman ini — ada animasi nambang, bertani, mancing, dan lelang artefak yang bisa ditawar pakai ZD demo.</p>
         <div class="bot-row">
           <a class="bot-btn" href="https://wa.me/6289504954483" target="_blank" rel="noopener">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 1 1 6.98 3.86zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
@@ -314,6 +446,210 @@ footer a{font-weight:700;color:var(--teal);text-decoration:none;padding:8px 4px}
 </header>
 
 <main>
+<!-- Main di Web (demo) -->
+<section class="play-sec" id="main">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="demo-tag">MODE DEMO — coba langsung di web</span>
+      <h2 style="margin-top:14px">Main di Web: Balai Lelang &amp; aktivitas warga</h2>
+      <p>Ini versi coba di web dan <b>belum tersambung ke akun/bot WhatsApp</b> — progres aslimu tetap lewat DM bot seperti aturan di seksi Chat Room. Di sini kamu dapat saldo demo untuk menawar di Balai Lelang, menambang, bertani, memancing, dan berlayar dengan animasinya. Progres demo reset saat halaman dimuat ulang.</p>
+    </div>
+
+    <!-- Balai Lelang: fitur unggulan -->
+    <div class="auction reveal" id="lelang">
+      <div class="auction-head">
+        <div class="gavel-wrap" aria-hidden="true">
+          <svg class="gavel" id="gavelIcon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#f0a51c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6l5 5M10.5 3.5l7 7M8.2 7.8l4.6-4.6 3 3-4.6 4.6-3-3zM11 11l-6.8 6.8M3 21h9"/></svg>
+        </div>
+        <div>
+          <h3>Balai Lelang — barang langka &amp; Artefak</h3>
+          <p>Tawar lot yang sedang berjalan memakai ZD demo. Warga lain ikut menawar balik, jadi jaga tawaranmu sampai palu diketuk. Saldo tawaran tertinggi ditahan sementara dan kembali penuh kalau kamu kalah saing.</p>
+        </div>
+        <div class="saldo"><small>Saldo ZD demo</small><b id="auctionSaldo">3.000 ZD</b></div>
+      </div>
+      <p class="auction-note">Catatan: di game asli, <b>Balai Lelang terkunci sampai proyek pembangunannya selesai diresmikan</b> oleh warga. Di web ini dibuka khusus sebagai demo coba.</p>
+      <div class="winner-banner" id="winnerBanner" role="status" aria-live="polite"></div>
+      <div class="lot-grid" id="lotGrid"></div>
+    </div>
+
+    <!-- Arena + panel aktivitas -->
+    <div class="game-grid">
+      <div class="arena-card reveal">
+        <div class="arena" id="arena">
+          <span class="arena-label" id="arenaLabel">Goa Tambang — Lantai 1</span>
+
+          <div class="scene active" id="scene-mine" aria-hidden="true">
+            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+              <rect width="640" height="400" fill="#14292e"/>
+              <path d="M0 0h640v90l-70 34-60-22-80 30-90-26-80 24-90-30-80 22L0 96z" fill="#0b1d21"/>
+              <path d="M60 0l26 74-14 4L52 0zM520 0l22 62-13 5L508 0z" fill="#1d3a40"/>
+              <rect y="318" width="640" height="82" fill="#241a12"/>
+              <path d="M0 318h640l-40 18H60z" fill="#33241a"/>
+              <circle cx="110" cy="120" r="5" fill="#ffd27a" opacity=".8"/><circle cx="560" cy="90" r="4" fill="#a7e8c8" opacity=".7"/><circle cx="470" cy="150" r="3.5" fill="#ffd27a" opacity=".6"/>
+              <g transform="translate(438,196)"><g class="rock-shake">
+                <path d="M10 122 L-6 62 L34 14 L96 2 L142 44 L150 122z" fill="#4a5a5e"/>
+                <path d="M34 14 L70 58 L40 122 L10 122 L-6 62z" fill="#5d7075"/>
+                <path d="M70 58 L96 2 L142 44 L112 86z" fill="#3c4c50"/>
+                <path d="M58 44l16-24 8 26-14 12z" fill="#37b48d"/>
+                <path d="M104 66l14-16 6 20-12 8z" fill="#f0a51c"/>
+                <path d="M40 84l12-12 5 16-11 7z" fill="#7fd4c1"/>
+                <path d="M70 58l18 26M88 84l-8 22" stroke="#22343a" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </g></g>
+              <g transform="translate(288,168)"><g class="bob-body">
+                <rect x="-16" y="96" width="15" height="52" rx="6" fill="#0d6e61"/><rect x="6" y="96" width="15" height="52" rx="6" fill="#0a5a50"/>
+                <rect x="-20" y="142" width="22" height="10" rx="4" fill="#3a2a1a"/><rect x="2" y="142" width="22" height="10" rx="4" fill="#3a2a1a"/>
+                <rect x="-26" y="38" width="54" height="66" rx="16" fill="#f0a51c"/>
+                <rect x="-26" y="38" width="54" height="18" rx="9" fill="#e8890c"/>
+                <circle cx="1" cy="14" r="24" fill="#f2c49b"/>
+                <path d="M-24 10a25 25 0 0 1 50 0z" fill="#0d6e61"/><rect x="8" y="4" width="30" height="8" rx="4" fill="#0d6e61"/>
+                <circle cx="11" cy="16" r="3" fill="#22343a"/><path d="M8 27q7 5 13 0" stroke="#22343a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                <g transform="translate(22,52)"><g class="arm-swing">
+                  <path d="M0 0 L38 16" stroke="#f2c49b" stroke-width="13" stroke-linecap="round"/>
+                  <path d="M30 8 L86 -34" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M62 -52 Q96 -44 104 -12 Q86 -30 62 -34z" fill="#9fb6ba"/>
+                </g></g>
+                <path d="M-24 52 L-44 84" stroke="#f2c49b" stroke-width="13" stroke-linecap="round"/>
+              </g></g>
+              <ellipse cx="330" cy="330" rx="120" ry="12" fill="#000" opacity=".25"/>
+            </svg>
+          </div>
+
+          <div class="scene" id="scene-farm" aria-hidden="true">
+            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+              <rect width="640" height="400" fill="#bfe6f2"/>
+              <circle cx="560" cy="62" r="34" fill="#ffd94d"/><circle cx="560" cy="62" r="48" fill="#ffd94d" opacity=".25"/>
+              <ellipse cx="120" cy="66" rx="58" ry="20" fill="#fff" opacity=".9"/><ellipse cx="330" cy="46" rx="44" ry="16" fill="#fff" opacity=".8"/>
+              <path d="M0 238 Q160 196 340 228 T640 218 V400 H0z" fill="#57a773"/>
+              <path d="M300 400 L372 262 H640 V400z" fill="#6b4423"/>
+              <path d="M340 400 L398 262 M430 400 L462 262 M522 400 L528 262" stroke="#54341a" stroke-width="10"/>
+              <g id="farmPlants"></g>
+              <g transform="translate(196,168)"><g class="bob-body">
+                <rect x="-16" y="96" width="15" height="52" rx="6" fill="#0d6e61"/><rect x="6" y="96" width="15" height="52" rx="6" fill="#0a5a50"/>
+                <rect x="-20" y="142" width="22" height="10" rx="4" fill="#3a2a1a"/><rect x="2" y="142" width="22" height="10" rx="4" fill="#3a2a1a"/>
+                <rect x="-26" y="38" width="54" height="66" rx="16" fill="#37b48d"/>
+                <circle cx="1" cy="14" r="24" fill="#f2c49b"/>
+                <path d="M-30 8a31 20 0 0 1 62 0z" fill="#f0a51c"/><rect x="-36" y="6" width="74" height="8" rx="4" fill="#e8890c"/>
+                <circle cx="11" cy="16" r="3" fill="#22343a"/><path d="M8 27q7 5 13 0" stroke="#22343a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                <g transform="translate(22,52)"><g class="arm-swing">
+                  <path d="M0 0 L36 20" stroke="#f2c49b" stroke-width="13" stroke-linecap="round"/>
+                  <path d="M28 12 L74 44" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M74 44 l16 4 -6 14 -14 -6z" fill="#9fb6ba"/>
+                </g></g>
+                <g class="water-drops" stroke="#3a9ad9" stroke-width="4" stroke-linecap="round">
+                  <path d="M96 66v10M116 58v10M136 66v10"/>
+                </g>
+                <path d="M-24 52 L-44 84" stroke="#f2c49b" stroke-width="13" stroke-linecap="round"/>
+              </g></g>
+            </svg>
+          </div>
+
+          <div class="scene" id="scene-fish" aria-hidden="true">
+            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+              <rect width="640" height="400" fill="#a8dcf0"/>
+              <circle cx="84" cy="58" r="30" fill="#ffd94d"/>
+              <ellipse cx="430" cy="56" rx="56" ry="18" fill="#fff" opacity=".9"/>
+              <rect y="248" width="640" height="152" fill="#1b7fa8"/>
+              <g class="wave" stroke="#7fd4f0" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8">
+                <path d="M330 292q22-14 44 0t44 0 44 0"/><path d="M60 348q22-14 44 0t44 0 44 0"/><path d="M420 356q22-14 44 0t44 0 44 0"/>
+              </g>
+              <path d="M0 262h268l-14 22H0z" fill="#8a5a2b"/>
+              <path d="M30 262v44M120 262v44M220 262v44" stroke="#6b4423" stroke-width="12"/>
+              <path d="M0 262h268" stroke="#a06a35" stroke-width="8"/>
+              <g transform="translate(168,110)"><g class="bob-body">
+                <rect x="-16" y="96" width="15" height="52" rx="6" fill="#14506e"/><rect x="6" y="96" width="15" height="52" rx="6" fill="#0f425c"/>
+                <rect x="-20" y="142" width="22" height="10" rx="4" fill="#3a2a1a"/><rect x="2" y="142" width="22" height="10" rx="4" fill="#3a2a1a"/>
+                <rect x="-26" y="38" width="54" height="66" rx="16" fill="#e85d3d"/>
+                <circle cx="1" cy="14" r="24" fill="#f2c49b"/>
+                <path d="M-24 10a25 25 0 0 1 50 0z" fill="#14506e"/><rect x="8" y="4" width="30" height="8" rx="4" fill="#14506e"/>
+                <circle cx="11" cy="16" r="3" fill="#22343a"/><path d="M8 27q7 5 13 0" stroke="#22343a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                <g transform="translate(22,52)"><g class="arm-swing">
+                  <path d="M0 0 L34 12" stroke="#f2c49b" stroke-width="13" stroke-linecap="round"/>
+                  <path d="M26 6 L150 -58" stroke="#6b4423" stroke-width="6" stroke-linecap="round"/>
+                </g></g>
+                <path d="M-24 52 L-42 82" stroke="#f2c49b" stroke-width="13" stroke-linecap="round"/>
+              </g></g>
+              <path d="M344 104 Q430 150 468 272" stroke="#fff" stroke-width="2.4" fill="none" opacity=".85"/>
+              <g transform="translate(468,278)"><g class="bobber">
+                <circle r="10" fill="#e85d3d"/><path d="M-10 0a10 10 0 0 0 20 0z" fill="#fff"/>
+              </g></g>
+              <ellipse cx="468" cy="292" rx="30" ry="7" fill="none" stroke="#bfeaff" stroke-width="3" opacity=".8"/>
+              <g transform="translate(520,286)"><g class="fish-jump">
+                <path d="M-30 0 Q0-20 34 0 Q0 20-30 0z" fill="#f0a51c"/>
+                <path d="M30 0 L50-14 V14z" fill="#e8890c"/>
+                <circle cx="-16" cy="-3" r="3.4" fill="#22343a"/>
+              </g></g>
+            </svg>
+          </div>
+
+          <div class="scene" id="scene-sail" aria-hidden="true">
+            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+              <rect width="640" height="400" fill="#bfe6f2"/>
+              <circle cx="560" cy="60" r="32" fill="#ffd94d"/>
+              <ellipse cx="140" cy="62" rx="58" ry="19" fill="#fff" opacity=".9"/><ellipse cx="360" cy="42" rx="42" ry="15" fill="#fff" opacity=".8"/>
+              <rect y="246" width="640" height="154" fill="#146b8f"/>
+              <g class="wave" stroke="#7fd4f0" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85">
+                <path d="M20 300q22-14 44 0t44 0 44 0"/><path d="M430 330q22-14 44 0t44 0 44 0"/><path d="M120 360q22-14 44 0t44 0 44 0"/>
+              </g>
+              <g transform="translate(320,128)"><g class="boat-move">
+                <path d="M6 -96 L6 44 L104 44z" fill="#fff"/>
+                <path d="M-8 -72 L-8 44 L-76 44z" fill="#fdeeda"/>
+                <rect x="-4" y="-104" width="8" height="158" fill="#6b4423"/>
+                <path d="M4 -104 h40 l-10 12 10 12 H4z" fill="#e85d3d"/>
+                <g transform="translate(-52,-6) scale(.72)"><g class="bob-body">
+                  <rect x="-26" y="38" width="54" height="66" rx="16" fill="#0d6e61"/>
+                  <circle cx="1" cy="14" r="24" fill="#f2c49b"/>
+                  <path d="M-24 10a25 25 0 0 1 50 0z" fill="#f0a51c"/><rect x="8" y="4" width="30" height="8" rx="4" fill="#f0a51c"/>
+                  <circle cx="11" cy="16" r="3" fill="#22343a"/><path d="M8 27q7 5 13 0" stroke="#22343a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                  <path d="M24 50 L52 30" stroke="#f2c49b" stroke-width="13" stroke-linecap="round"/>
+                </g></g>
+                <path d="M-128 58 H132 L96 118 H-88z" fill="#8a5a2b"/>
+                <path d="M-128 58 H132 L120 80 H-114z" fill="#a06a35"/>
+                <rect x="38" y="66" width="34" height="26" rx="4" fill="#6b4423"/>
+              </g></g>
+            </svg>
+          </div>
+
+          <div id="particleLayer" aria-hidden="true"></div>
+          <div class="arena-result" id="arenaResult" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="hud" aria-label="Status warga demo">
+          <div class="hud-item"><small>Level warga</small><b id="hudLevel">Lv. 1</b><div class="bar"><i class="fill-exp" id="hudExpBar" style="width:0%"></i></div></div>
+          <div class="hud-item"><small>Stamina</small><b id="hudStamina">100</b><div class="bar"><i class="fill-stamina" id="hudStaminaBar" style="width:100%"></i></div></div>
+          <div class="hud-item"><small>HP</small><b id="hudHp">100</b><div class="bar"><i class="fill-hp" id="hudHpBar" style="width:100%"></i></div></div>
+          <div class="hud-item"><small>Saldo</small><b id="hudSaldo">3.000 ZD</b><div style="font-size:.85rem;color:var(--muted);font-weight:700" id="hudZc">10 ZC</div></div>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <h3>Aktivitas warga</h3>
+        <p class="sub">Pilih aktivitas — karaktermu bergerak di arena, stamina berkurang, hasil masuk ke tas. EXP pertanian hanya dari bertani, panen memberi hasil saja.</p>
+        <div class="act-grid">
+          <button type="button" class="act-btn primary" data-action="mine">Menambang<small id="mineInfo">Goa lantai 1 · −12 stamina</small></button>
+          <button type="button" class="act-btn" data-action="farm">Bertani<small id="farmInfo">Tanam &amp; siram · −10 stamina · +EXP</small></button>
+          <button type="button" class="act-btn" data-action="harvest">Panen<small>Saat tanaman matang · −6 stamina · 0 EXP</small></button>
+          <button type="button" class="act-btn" data-action="fish">Memancing<small>Lempar kail ke kolam · −10 stamina</small></button>
+          <button type="button" class="act-btn" data-action="sail" style="grid-column:1/-1">Berlayar dengan Kapal<small>Hasil tangkapan lebih banyak · −18 stamina</small></button>
+        </div>
+        <div class="shop-row">
+          <button type="button" class="shop-btn sell" id="sellBtn">Jual di Pasar</button>
+          <button type="button" class="shop-btn" id="eatBtn">Makan di Toko (+35 stamina)</button>
+          <button type="button" class="shop-btn" id="healBtn" style="grid-column:1/-1">Tambah HP Darurat (+20 HP · 200 ZD)</button>
+        </div>
+        <p class="sub" style="margin:12px 0 0" id="priceInfo">Harga pasar hari ini bergerak mengikuti ekonomi kota.</p>
+        <div class="tas">
+          <h4>Tas / Inventori</h4>
+          <div class="tas-items" id="tasItems"><span class="tas-empty">Tas masih kosong — menambang, bertani, atau mancing dulu, atau menangkan lot lelang.</span></div>
+        </div>
+        <div class="log">
+          <h4>Log aktivitas</h4>
+          <ul id="logList"><li>Selamat datang di demo Kaizen City. Saldo awal <b>3.000 ZD</b> — coba tawar lot artefak di Balai Lelang di atas.</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Tentang / alur main -->
 <section id="tentang">
   <div class="wrap">
@@ -752,6 +1088,371 @@ var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(
 document.querySelectorAll('.reveal').forEach(function(el){
   if(io) io.observe(el); else el.classList.add('in');
 });
+
+/* ================= Main di Web (demo) ================= */
+(function(){
+  var fmt = function(n){ return Math.round(n).toLocaleString('id-ID'); };
+  var rand = function(a,b){ return a + Math.random()*(b-a); };
+  var randInt = function(a,b){ return Math.floor(rand(a,b+1)); };
+  var pick = function(arr){ return arr[Math.floor(Math.random()*arr.length)]; };
+
+  var P = { level:1, exp:0, stamina:100, hp:100, zd:3000, zc:10 };
+  var busy = false, mineFloor = 1, mineDigs = 0, farmStage = 0;
+  var tas = {};            /* nama -> jumlah */
+  var artefak = {};        /* nama -> jumlah (tidak dijual di pasar) */
+  var priceFactor = 1;     /* harga pasar berfluktuasi */
+
+  var HARGA = {
+    'Batu Goa':35,'Bijih Tembaga':70,'Bijih Besi':110,'Bijih Perak':180,'Bijih Emas':300,'Kristal Goa':460,'Bijih Zent':720,
+    'Padi':65,'Jagung':80,'Sayur Segar':55,'Cabai':95,
+    'Ikan Lele':60,'Ikan Nila':85,'Ikan Mas':120,'Ikan Koi Langka':320,'Udang Sungai':150
+  };
+  var BIJIH = ['Batu Goa','Bijih Tembaga','Bijih Besi','Bijih Perak','Bijih Emas','Kristal Goa','Bijih Zent'];
+  var IKAN = ['Ikan Lele','Ikan Nila','Ikan Mas','Udang Sungai','Ikan Koi Langka'];
+  var PANEN = ['Padi','Jagung','Sayur Segar','Cabai'];
+
+  function $(id){ return document.getElementById(id); }
+  function addLog(html){
+    var ul = $('logList'), li = document.createElement('li');
+    li.innerHTML = html;
+    ul.insertBefore(li, ul.firstChild);
+    while(ul.children.length > 8) ul.removeChild(ul.lastChild);
+  }
+  function addItem(name, qty){ tas[name] = (tas[name]||0) + qty; }
+  function gainExp(n){
+    P.exp += n;
+    while(P.exp >= 100){ P.exp -= 100; P.level++; addLog('Naik level! Sekarang <b>Lv. '+P.level+'</b> — dapat 1 Poin Bebas Akademi (demo).'); showToast('Naik ke Lv. '+P.level+'!'); }
+  }
+  function sellValue(){
+    var total = 0;
+    Object.keys(tas).forEach(function(k){ total += (HARGA[k]||40) * tas[k]; });
+    return Math.round(total * priceFactor);
+  }
+
+  function renderFarm(){
+    var g = $('farmPlants'), html = '';
+    var xs = [408, 486, 564];
+    for(var i=0;i<xs.length;i++){
+      var s = [0.25, 0.55, 0.85, 1.15][farmStage];
+      var fruit = farmStage===3 ? '<circle cx="-14" cy="-52" r="8" fill="#e85d3d"/><circle cx="14" cy="-60" r="8" fill="#f0a51c"/><circle cx="0" cy="-76" r="8" fill="#e85d3d"/>' : '';
+      html += '<g transform="translate('+xs[i]+',352)"><g class="plant" style="transform:scale('+s+');transform-box:fill-box;transform-origin:50% 100%">'
+        + '<path d="M0 0 C-2-30 -4-52 0-78" stroke="#2e7d4f" stroke-width="7" fill="none" stroke-linecap="round"/>'
+        + '<path d="M0-34 Q-30-44 -38-70 Q-10-66 0-44z" fill="#37b48d"/>'
+        + '<path d="M0-48 Q30-58 38-84 Q10-80 0-58z" fill="#57a773"/>' + fruit + '</g></g>';
+    }
+    g.innerHTML = html;
+  }
+
+  function updateUI(){
+    $('hudLevel').textContent = 'Lv. ' + P.level + ' · ' + P.exp + '/100 EXP';
+    $('hudExpBar').style.width = P.exp + '%';
+    $('hudStamina').textContent = P.stamina + ' / 100';
+    $('hudStaminaBar').style.width = P.stamina + '%';
+    $('hudHp').textContent = P.hp + ' / 100';
+    $('hudHpBar').style.width = P.hp + '%';
+    $('hudSaldo').textContent = fmt(P.zd) + ' ZD';
+    $('hudZc').textContent = fmt(P.zc) + ' ZC';
+    $('auctionSaldo').textContent = fmt(P.zd) + ' ZD';
+    $('mineInfo').textContent = 'Goa lantai ' + mineFloor + ' · −12 stamina';
+    $('farmInfo').textContent = farmStage===3 ? 'Tanaman matang — siap dipanen' :
+      'Tanam & siram (tahap ' + farmStage + '/3) · −10 stamina · +EXP';
+    var sv = sellValue();
+    $('sellBtn').textContent = sv > 0 ? 'Jual di Pasar (+' + fmt(sv) + ' ZD)' : 'Jual di Pasar';
+    $('sellBtn').disabled = busy || sv <= 0;
+    var restore = Math.min(35, 100 - P.stamina);
+    $('eatBtn').textContent = restore > 0 ? 'Makan di Toko (+' + restore + ' stamina · ' + fmt(restore*20) + ' ZD)' : 'Stamina penuh';
+    $('eatBtn').disabled = busy || restore <= 0 || P.zd < restore*20;
+    $('healBtn').disabled = busy || P.hp >= 100 || P.zd < 200;
+    $('priceInfo').textContent = 'Harga pasar saat ini ' + Math.round(priceFactor*100) + '% dari harga dasar — bergerak mengikuti ekonomi kota. Makanan toko: maks +35 stamina, tarif 20 ZD per 1 stamina.';
+    document.querySelectorAll('[data-action]').forEach(function(btn){
+      var a = btn.getAttribute('data-action');
+      var cost = {mine:12, farm:10, harvest:6, fish:10, sail:18}[a];
+      var off = busy || P.stamina < cost || P.hp <= 5;
+      if(a === 'harvest' && farmStage < 3) off = true;
+      if(a === 'farm' && farmStage >= 3) off = true;
+      btn.disabled = off;
+    });
+    /* tas */
+    var items = [];
+    Object.keys(tas).forEach(function(k){ if(tas[k]>0) items.push('<span class="tas-chip">' + esc(k) + ' <b>×' + tas[k] + '</b></span>'); });
+    Object.keys(artefak).forEach(function(k){ if(artefak[k]>0) items.push('<span class="tas-chip artefak">' + esc(k) + ' <b>×' + artefak[k] + '</b> · koleksi</span>'); });
+    $('tasItems').innerHTML = items.length ? items.join('') :
+      '<span class="tas-empty">Tas masih kosong — menambang, bertani, atau mancing dulu, atau menangkan lot lelang.</span>';
+  }
+
+  /* ---------- arena ---------- */
+  var SCENES = {
+    mine:'Goa Tambang — Lantai ', farm:'Lahan Pertanian', harvest:'Lahan Pertanian — Panen',
+    fish:'Kolam Pemancingan', sail:'Berlayar di Laut Kaizen'
+  };
+  function showScene(action){
+    var key = action === 'harvest' ? 'farm' : action;
+    ['mine','farm','fish','sail'].forEach(function(s){
+      $('scene-'+s).classList.toggle('active', s === key);
+    });
+    $('arenaLabel').textContent = action === 'mine' ? SCENES.mine + mineFloor : SCENES[action];
+  }
+  function spawnParticles(colors, n){
+    var layer = $('particleLayer'), arena = $('arena');
+    for(var i=0;i<n;i++){
+      (function(i){
+        setTimeout(function(){
+          var p = document.createElement('span');
+          p.className = 'particle';
+          p.style.background = pick(colors);
+          p.style.left = rand(52,72) + '%';
+          p.style.top = rand(38,62) + '%';
+          p.style.setProperty('--dx', rand(-90,90) + 'px');
+          p.style.setProperty('--dy', rand(-110,-20) + 'px');
+          layer.appendChild(p);
+          setTimeout(function(){ p.remove(); }, 950);
+        }, i * 160);
+      })(i);
+    }
+  }
+  function arenaResult(text){
+    var el = $('arenaResult');
+    el.textContent = text;
+    el.classList.add('show');
+    setTimeout(function(){ el.classList.remove('show'); }, 2600);
+  }
+
+  function doAction(action){
+    if(busy) return;
+    var cost = {mine:12, farm:10, harvest:6, fish:10, sail:18}[action];
+    if(P.stamina < cost){ showToast('Stamina tidak cukup — makan dulu di toko.'); return; }
+    busy = true;
+    P.stamina -= cost;
+    showScene(action);
+    var arena = $('arena');
+    arena.classList.add('playing');
+    var colors = {mine:['#ffd27a','#37b48d','#c8ddd3'], farm:['#7fd4f0','#57a773'], harvest:['#f0a51c','#e85d3d','#57a773'], fish:['#bfeaff','#7fd4f0'], sail:['#bfeaff','#fff']}[action];
+    spawnParticles(colors, 10);
+    updateUI();
+
+    setTimeout(function(){
+      arena.classList.remove('playing');
+      busy = false;
+      priceFactor = Math.max(.8, Math.min(1.25, priceFactor + rand(-.06,.06)));
+      var msg = '';
+      if(action === 'mine'){
+        mineDigs++;
+        var maxIdx = Math.min(BIJIH.length-1, 1 + mineFloor);
+        var idx = Math.min(maxIdx, Math.floor(Math.pow(Math.random(),1.6) * (maxIdx+1)));
+        var ore = BIJIH[idx], qty = randInt(1, idx >= 4 ? 2 : 3);
+        addItem(ore, qty); gainExp(14);
+        msg = 'Dapat ' + ore + ' ×' + qty + ' dari lantai ' + mineFloor + ' (+14 EXP)';
+        if(mineDigs % 4 === 0){ mineFloor++; msg += ' — turun ke lantai ' + mineFloor + '!'; $('arenaLabel').textContent = SCENES.mine + mineFloor; }
+      } else if(action === 'farm'){
+        farmStage = Math.min(3, farmStage + 1);
+        gainExp(16); renderFarm();
+        msg = farmStage === 3 ? 'Tanaman matang! Siap dipanen (+16 EXP)' : 'Bibit ditanam & disiram, tumbuh tahap ' + farmStage + '/3 (+16 EXP)';
+      } else if(action === 'harvest'){
+        var crop = pick(PANEN), cq = randInt(2,4);
+        addItem(crop, cq); farmStage = 0; renderFarm();
+        msg = 'Panen ' + crop + ' ×' + cq + ' (0 EXP — EXP hanya dari bertani)';
+      } else if(action === 'fish'){
+        var fi = Math.random() < .08 ? IKAN[4] : pick(IKAN.slice(0,4));
+        var fq = randInt(1,2);
+        addItem(fi, fq); gainExp(12);
+        msg = 'Kail ditarik — dapat ' + fi + ' ×' + fq + ' (+12 EXP)';
+      } else if(action === 'sail'){
+        var sf = pick(IKAN.slice(0,4)), sq = randInt(2,5);
+        addItem(sf, sq); gainExp(20);
+        msg = 'Berlayar pulang membawa ' + sf + ' ×' + sq + ' (+20 EXP)';
+        if(Math.random() < .3){ P.zc += 1; msg += ' + bonus 1 ZC'; }
+      }
+      if(Math.random() < .18 && P.hp > 10){
+        var dmg = randInt(3,8);
+        P.hp = Math.max(1, P.hp - dmg);
+        msg += ' · HP −' + dmg + ' saat bekerja';
+      }
+      arenaResult(msg);
+      addLog('<b>' + esc(msg.split(' (+')[0]) + '</b>' + (msg.indexOf('HP −') > -1 ? ' · HP berkurang saat bekerja.' : ''));
+      updateUI();
+    }, 2600);
+  }
+  document.querySelectorAll('[data-action]').forEach(function(btn){
+    btn.addEventListener('click', function(){ doAction(btn.getAttribute('data-action')); });
+  });
+
+  $('sellBtn').addEventListener('click', function(){
+    var sv = sellValue();
+    if(busy || sv <= 0) return;
+    P.zd += sv; tas = {};
+    priceFactor = Math.max(.8, Math.min(1.25, priceFactor + rand(-.08,.08)));
+    arenaResult('Terjual di pasar: +' + fmt(sv) + ' ZD');
+    addLog('Menjual isi tas di pasar: <b>+' + fmt(sv) + ' ZD</b>. Harga pasar bergerak lagi.');
+    updateUI();
+  });
+  $('eatBtn').addEventListener('click', function(){
+    var restore = Math.min(35, 100 - P.stamina), cost = restore * 20;
+    if(busy || restore <= 0 || P.zd < cost) return;
+    P.zd -= cost; P.stamina += restore;
+    arenaResult('Makan di toko: stamina +' + restore);
+    addLog('Makan di toko: <b>stamina +' + restore + '</b> (−' + fmt(cost) + ' ZD, tarif 20 ZD/stamina).');
+    updateUI();
+  });
+  $('healBtn').addEventListener('click', function(){
+    if(busy || P.hp >= 100 || P.zd < 200) return;
+    P.zd -= 200; P.hp = Math.min(100, P.hp + 20);
+    arenaResult('HP pulih +20');
+    addLog('Tambah HP darurat: <b>HP +20</b> (−200 ZD) — selama Rumah Sakit belum dibuka.');
+    updateUI();
+  });
+
+  /* ================= Balai Lelang ================= */
+  var NPC = ['Warga Raka','Warga Sinta','Warga Bimo','Warga Nadia','Warga Dimas','Warga Laras'];
+  var LOT_TEMPLATES = [
+    {name:'Mahkota Pendiri Kota', rarity:'legendaris', desc:'Artefak simbol warga pertama Kaizen City. Gelar Pendiri Kota versi benda — yang punya, dipandang.', start:900, cap:2600, color:'#f0a51c'},
+    {name:'Kristal Zent Murni', rarity:'epik', desc:'Kristal langka dari lantai terdalam goa tambang, berpendar mengikuti harga ZC.', start:650, cap:1900, color:'#37b48d'},
+    {name:'Kompas Kapal Kuno', rarity:'langka', desc:'Kompas pelayaran tua yang konon selalu menunjuk ke cuaca baik.', start:400, cap:1250, color:'#7fd4f0'},
+    {name:'Cangkul Emas Akademi', rarity:'epik', desc:'Alat tani seremonial Akademi Kaizen, berlapis emas dan buff keberuntungan.', start:550, cap:1650, color:'#ffd94d'},
+    {name:'Lukisan Plaza Pertama', rarity:'langka', desc:'Lukisan plaza kota saat fasilitas pertama diresmikan warga.', start:350, cap:1100, color:'#e85d3d'},
+    {name:'Koin ZC Edisi Perdana', rarity:'legendaris', desc:'Zent Coin cetakan pertama sebelum harga ZC bergerak dinamis.', start:800, cap:2400, color:'#ffd27a'},
+    {name:'Jubah Busana 6 Slot', rarity:'epik', desc:'Set busana langka satu paket untuk enam slot sekaligus.', start:600, cap:1750, color:'#b9a7f5'},
+    {name:'Beliung Penempa Agung', rarity:'langka', desc:'Beliung legendaris dari penempa tambang tingkat tertinggi.', start:450, cap:1400, color:'#9fb6ba'}
+  ];
+  var lotSeq = 0, templateIdx = 0, lots = [];
+
+  function makeLot(seconds){
+    var t = LOT_TEMPLATES[templateIdx % LOT_TEMPLATES.length]; templateIdx++;
+    var start = Math.round(t.start * rand(.9,1.15) / 10) * 10;
+    return {
+      id: ++lotSeq, name:t.name, rarity:t.rarity, desc:t.desc, color:t.color,
+      current:start, start:start, cap:Math.round(t.cap * rand(.9,1.2)),
+      leader:null, held:0, endsAt:Date.now() + seconds*1000,
+      history:[{who:'Harga awal', amount:start}], ended:false
+    };
+  }
+  function lotArt(lot){
+    return '<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="' + lot.color + '" stroke-width="1.7" stroke-linejoin="round"><path d="M7 3h10l4 6-9 12L3 9l4-6z" fill="' + lot.color + '" fill-opacity=".22"/><path d="M3 9h18M12 21L8.5 9 12 3l3.5 6L12 21"/></svg>';
+  }
+  function renderLots(flashId){
+    var typed = {};
+    document.querySelectorAll('[data-bid-input]').forEach(function(inp){
+      typed[inp.getAttribute('data-bid-input')] = inp.value;
+    });
+    $('lotGrid').innerHTML = lots.map(function(lot){
+      var left = Math.max(0, Math.ceil((lot.endsAt - Date.now())/1000));
+      var mm = Math.floor(left/60), ss = ('0' + (left%60)).slice(-2);
+      var minBid = lot.current + Math.max(25, Math.round(lot.current*.05/5)*5);
+      var hist = lot.history.slice(-4).reverse().map(function(h){
+        return '<li class="' + (h.who==='Kamu' ? 'me' : '') + '"><span>' + esc(h.who) + '</span><span>' + fmt(h.amount) + ' ZD</span></li>';
+      }).join('');
+      return '<article class="lot' + (lot.leader==='Kamu' && !lot.ended ? ' leading' : '') + (lot.ended ? ' ended' : '') + '" data-lot="' + lot.id + '">'
+        + '<div class="lot-top"><span class="rarity ' + lot.rarity + '">' + lot.rarity + '</span>'
+        + '<span class="lot-timer' + (left<=10 && !lot.ended ? ' urgent' : '') + '" data-timer="' + lot.id + '">' + (lot.ended ? 'SELESAI' : mm + ':' + ss) + '</span></div>'
+        + '<div class="lot-art" aria-hidden="true">' + lotArt(lot) + '</div>'
+        + '<h4>' + esc(lot.name) + '</h4><p class="desc">' + esc(lot.desc) + '</p>'
+        + '<div class="lot-price"><small>' + (lot.leader ? 'Penawaran tertinggi' : 'Harga awal') + '</small>'
+        + '<b class="' + (flashId===lot.id ? 'flash' : '') + '">' + fmt(lot.current) + ' ZD</b></div>'
+        + '<p class="lot-leader">' + (lot.ended
+            ? 'Pemenang: <b>' + esc(lot.winner || '—') + '</b>'
+            : lot.leader ? 'Memimpin: <b>' + esc(lot.leader) + '</b>' + (lot.leader==='Kamu' ? ' — saldo tawaranmu ditahan' : '')
+            : 'Belum ada penawar — jadilah yang pertama') + '</p>'
+        + '<div class="bid-row"><input type="number" inputmode="numeric" min="' + minBid + '" step="25" value="' + Math.max(minBid, parseInt(typed[lot.id],10)||0) + '" data-bid-input="' + lot.id + '" aria-label="Jumlah tawaran untuk ' + esc(lot.name) + '"' + (lot.ended || lot.leader==='Kamu' ? ' disabled' : '') + '>'
+        + '<button type="button" class="bid-btn" data-bid="' + lot.id + '"' + (lot.ended || lot.leader==='Kamu' ? ' disabled' : '') + '>' + (lot.leader==='Kamu' ? 'Memimpin' : 'Tawar') + '</button></div>'
+        + '<div class="bid-quick"><button type="button" data-quick="' + lot.id + ':50">+50</button><button type="button" data-quick="' + lot.id + ':100">+100</button><button type="button" data-quick="' + lot.id + ':250">+250</button></div>'
+        + '<ul class="bid-history">' + hist + '</ul></article>';
+    }).join('');
+  }
+  function slamGavel(){
+    var g = $('gavelIcon');
+    g.classList.remove('slam'); void g.offsetWidth; g.classList.add('slam');
+  }
+  function announceWinner(html){
+    var b = $('winnerBanner');
+    b.innerHTML = html; b.classList.add('show'); slamGavel();
+    clearTimeout(b._t); b._t = setTimeout(function(){ b.classList.remove('show'); }, 7000);
+  }
+  function placeBid(lot, who, amount){
+    if(lot.leader === 'Kamu' && who !== 'Kamu' && lot.held > 0){
+      P.zd += lot.held;
+      addLog('Tawaranmu di <b>' + esc(lot.name) + '</b> kalah saing — ' + fmt(lot.held) + ' ZD dikembalikan penuh.');
+      lot.held = 0;
+    }
+    lot.current = amount; lot.leader = who;
+    lot.history.push({who:who, amount:amount});
+    /* anti sniper: tawaran di 8 detik terakhir menambah waktu */
+    if(lot.endsAt - Date.now() < 8000) lot.endsAt = Date.now() + 8000;
+    renderLots(lot.id); updateUI();
+  }
+  function endLot(lot){
+    lot.ended = true;
+    lot.winner = lot.leader || 'Tidak ada penawar';
+    if(lot.leader === 'Kamu'){
+      artefak[lot.name] = (artefak[lot.name]||0) + 1;
+      lot.held = 0;
+      announceWinner('Palu diketuk! Kamu memenangkan <b>' + esc(lot.name) + '</b> seharga ' + fmt(lot.current) + ' ZD — barang masuk ke tasmu.');
+      addLog('Menang lelang <b>' + esc(lot.name) + '</b> seharga ' + fmt(lot.current) + ' ZD. Artefak masuk tas.');
+    } else if(lot.leader){
+      announceWinner('Palu diketuk! <b>' + esc(lot.name) + '</b> dimenangkan ' + esc(lot.leader) + ' seharga ' + fmt(lot.current) + ' ZD.');
+      addLog('Lelang <b>' + esc(lot.name) + '</b> dimenangkan ' + esc(lot.leader) + ' (' + fmt(lot.current) + ' ZD).');
+    } else {
+      announceWinner('Lot <b>' + esc(lot.name) + '</b> berakhir tanpa penawar.');
+    }
+    renderLots(); updateUI();
+    setTimeout(function(){
+      var i = lots.indexOf(lot);
+      if(i > -1){ lots[i] = makeLot(randInt(55,85)); renderLots(); }
+    }, 4500);
+  }
+
+  $('lotGrid').addEventListener('click', function(e){
+    var quick = e.target.closest('[data-quick]');
+    if(quick){
+      var parts = quick.getAttribute('data-quick').split(':');
+      var input = document.querySelector('[data-bid-input="' + parts[0] + '"]');
+      if(input && !input.disabled) input.value = (parseInt(input.value,10)||0) + parseInt(parts[1],10);
+      return;
+    }
+    var btn = e.target.closest('[data-bid]');
+    if(!btn || btn.disabled) return;
+    var lot = lots.filter(function(l){ return l.id == btn.getAttribute('data-bid'); })[0];
+    if(!lot || lot.ended) return;
+    var inp = document.querySelector('[data-bid-input="' + lot.id + '"]');
+    var amount = parseInt(inp.value, 10);
+    if(!amount || amount <= lot.current){ showToast('Tawaran harus di atas ' + fmt(lot.current) + ' ZD.'); inp.focus(); return; }
+    if(amount > P.zd){ showToast('Saldo ZD tidak cukup — jual hasil kerja di pasar dulu.'); return; }
+    btn.disabled = true;
+    P.zd -= amount; lot.held = amount;
+    placeBid(lot, 'Kamu', amount);
+    slamGavel();
+    addLog('Kamu menawar <b>' + esc(lot.name) + '</b> sebesar ' + fmt(amount) + ' ZD (saldo ditahan).');
+    showToast('Tawaran masuk: ' + fmt(amount) + ' ZD untuk ' + lot.name);
+  });
+
+  lots = [makeLot(50), makeLot(75), makeLot(100)];
+  renderLots(); renderFarm(); updateUI();
+
+  setInterval(function(){
+    var now = Date.now(), dirty = false;
+    lots.forEach(function(lot){
+      if(lot.ended) return;
+      if(now >= lot.endsAt){ endLot(lot); return; }
+      /* perbarui timer tanpa render ulang penuh */
+      var t = document.querySelector('[data-timer="' + lot.id + '"]');
+      if(t){
+        var left = Math.max(0, Math.ceil((lot.endsAt-now)/1000));
+        t.textContent = Math.floor(left/60) + ':' + ('0' + (left%60)).slice(-2);
+        t.classList.toggle('urgent', left <= 10);
+      }
+      /* NPC menawar balik secara acak */
+      var leftMs = lot.endsAt - now;
+      if(leftMs > 4000 && lot.current < lot.cap && Math.random() < 0.05){
+        var inc = Math.max(25, Math.round(lot.current * rand(.04,.12) / 5) * 5);
+        var amount = Math.min(lot.cap, lot.current + inc);
+        if(amount > lot.current){
+          var npc = pick(NPC.filter(function(n){ return n !== lot.leader; }));
+          placeBid(lot, npc, amount);
+          dirty = true;
+        }
+      }
+    });
+    if(dirty) updateUI();
+  }, 500);
+})();
 </script>
 </body>
 </html>
